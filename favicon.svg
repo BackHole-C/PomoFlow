@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tomato body -->
+  <circle cx="32" cy="36" r="24" fill="#FF6B6B"/>
+  <!-- Tomato highlight -->
+  <ellipse cx="24" cy="28" rx="6" ry="8" fill="#FF8E8E" opacity="0.6"/>
+  <!-- Clock face -->
+  <circle cx="32" cy="36" r="16" fill="#FFF5F5"/>
+  <!-- Clock border -->
+  <circle cx="32" cy="36" r="16" fill="none" stroke="#FFE0E0" stroke-width="1.5"/>
+  <!-- Hour hand -->
+  <line x1="32" y1="36" x2="32" y2="26" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Minute hand -->
+  <line x1="32" y1="36" x2="40" y2="32" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Center dot -->
+  <circle cx="32" cy="36" r="2.5" fill="#FF6B6B"/>
+  <!-- Stem -->
+  <path d="M32 12 Q30 6 34 4" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Leaf -->
+  <path d="M34 4 Q40 2 38 8 Q36 6 34 4Z" fill="#4CAF50"/>
+</svg>

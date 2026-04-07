@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PomoFlow - 番茄钟</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Settings Panel -->
+    <div class="settings-panel">
+        <div class="custom-dropdown" id="langDropdown">
+            <div class="dropdown-trigger">
+                <i class="fa-solid fa-globe"></i>
+                <span class="dropdown-label">中文</span>
+                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </div>
+            <div class="dropdown-menu">
+                <div class="dropdown-item active" data-value="zh">中文</div>
+                <div class="dropdown-item" data-value="en">English</div>
+            </div>
+        </div>
+        <div class="custom-dropdown" id="themeDropdown">
+            <div class="dropdown-trigger">
+                <i class="fa-solid fa-palette"></i>
+                <span class="dropdown-label" data-i18n="themeAuto">跟随系统</span>
+                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </div>
+            <div class="dropdown-menu">
+                <div class="dropdown-item active" data-value="auto" data-i18n="themeAuto">跟随系统</div>
+                <div class="dropdown-item" data-value="light" data-i18n="themeLight">浅色</div>
+                <div class="dropdown-item" data-value="dark" data-i18n="themeDark">深色</div>
+                <div class="dropdown-item" data-value="blue" data-i18n="themeBlue">蓝色</div>
+                <div class="dropdown-item" data-value="pink" data-i18n="themePink">粉色</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>
+                <svg class="logo-icon" viewBox="0 0 64 64" width="48" height="48">
+                    <circle cx="32" cy="36" r="24" fill="#FF6B6B"/>
+                    <ellipse cx="24" cy="28" rx="6" ry="8" fill="#FF8E8E" opacity="0.6"/>
+                    <circle cx="32" cy="36" r="16" fill="#FFF5F5"/>
+                    <circle cx="32" cy="36" r="16" fill="none" stroke="#FFE0E0" stroke-width="1.5"/>
+                    <line x1="32" y1="36" x2="32" y2="26" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="32" y1="36" x2="40" y2="32" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="32" cy="36" r="2.5" fill="#FF6B6B"/>
+                    <path d="M32 12 Q30 6 34 4" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M34 4 Q40 2 38 8 Q36 6 34 4Z" fill="#4CAF50"/>
+                </svg>
+                <span>PomoFlow</span>
+            </h1>
+        </header>
+
+        <!-- Timer Section -->
+        <section class="timer-card card">
+            <div class="timer-tabs">
+                <button class="tab active" data-type="focus" data-i18n="focus">专注</button>
+                <button class="tab" data-type="break" data-i18n="break">休息</button>
+            </div>
+            <div class="timer-display">
+                <span class="timer-text" id="timerText">25:00</span>
+            </div>
+            <div class="timer-status" id="timerStatus" data-i18n="readyToStart">准备开始</div>
+            <div class="timer-controls">
+                <button class="btn btn-primary" id="startBtn"><i class="fa-solid fa-play"></i> <span data-i18n="start">开始</span></button>
+                <button class="btn btn-secondary" id="resetBtn"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="reset">重置</span></button>
+            </div>
+        </section>
+
+        <!-- Task Section -->
+        <section class="task-card card">
+            <h2><i class="fa-solid fa-list-check"></i> <span data-i18n="taskList">任务列表</span></h2>
+            <div class="task-input-group">
+                <input type="text" id="taskInput" data-i18n-placeholder="taskPlaceholder" placeholder="输入任务内容..." maxlength="100">
+                <button class="btn btn-primary" id="addTaskBtn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+            <div class="task-stats" id="taskStats">
+                <span><span data-i18n="total">总计</span>: <strong id="totalCount">0</strong></span>
+                <span><span data-i18n="completed">已完成</span>: <strong id="completedCount" class="completed-stat">0</strong></span>
+                <span><span data-i18n="pending">未完成</span>: <strong id="pendingCount" class="pending-stat">0</strong></span>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
